@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Fidelity Super App – Joe Smith</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --g:#1a7a3c;--gl:#e8f5ee;--gd:#145c2e;--gm:#2ecc71;
+  --white:#fff;--gray:#f7f8fa;--gray2:#eef0f3;
+  --text:#1a1a2e;--text2:#5a6175;
+  --border:rgba(26,122,60,0.13);--radius:14px;
+  --red:#c0392b;--redbg:#fdeaea;--blue:#2155cd;--bluebg:#f0f4ff;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#d6e8dc;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0;}
+
+.phone{width:390px;min-height:820px;background:var(--gray);border-radius:40px;border:2px solid rgba(26,122,60,0.25);overflow:hidden;display:flex;flex-direction:column;position:relative;}
+.status-bar{background:var(--g);padding:10px 22px 6px;display:flex;justify-content:space-between;align-items:center;}
+.status-bar span{color:rgba(255,255,255,0.9);font-size:12px;font-weight:600;}
+
+.topbar{background:var(--g);padding:8px 18px 14px;display:flex;align-items:center;justify-content:space-between;}
+.logo-area{display:flex;align-items:center;gap:8px;}
+.logo-icon{width:30px;height:30px;background:rgba(255,255,255,0.18);border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.logo-text{color:#fff;font-size:19px;font-weight:700;letter-spacing:-0.3px;}
+.logo-badge{background:rgba(255,255,255,0.18);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:0.6px;}
+.user-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);padding:5px 11px 5px 5px;border-radius:20px;cursor:pointer;}
+.uav{width:28px;height:28px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--g);}
+.user-pill span{color:#fff;font-size:12px;font-weight:500;}
+
+.content{flex:1;overflow-y:auto;padding-bottom:72px;}
+.screen{display:none;}
+.screen.active{display:block;}
+
+.scr-header{background:var(--g);padding:16px 18px 20px;}
+.scr-header h2{color:#fff;font-size:18px;font-weight:700;}
+.scr-header p{color:rgba(255,255,255,0.72);font-size:12px;margin-top:3px;}
+.back-btn{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.85);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:10px;background:none;border:none;}
+
+.sec-label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;padding:14px 18px 6px;}
+.card{background:#fff;border-radius:var(--radius);border:0.5px solid var(--border);margin:0 14px 10px;overflow:hidden;}
+.card-pad{padding:14px 16px;}
+
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:0.5px solid var(--border);}
+.row:last-child{border-bottom:none;}
+.row .lbl{font-size:13px;color:var(--text2);}
+.row .val{font-size:13px;color:var(--text);font-weight:600;}
+.row .act{font-size:12px;color:var(--g);font-weight:700;cursor:pointer;}
+
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.pill-g{background:var(--gl);color:var(--gd);}
+.pill-r{background:var(--redbg);color:var(--red);}
+.pill-b{background:var(--bluebg);color:var(--blue);}
+.pill-gray{background:#eef0f3;color:#555;}
+
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .15s;}
+.btn:active{opacity:.82;}
+.btn-g{background:var(--g);color:#fff;}
+.btn-outline{background:transparent;color:var(--g);border:1.5px solid var(--g);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-outline-red{background:transparent;color:var(--red);border:1.5px solid var(--red);}
+
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:6px 0 10px;border-radius:0 0 40px 40px;}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 10px;border-radius:12px;cursor:pointer;border:none;background:none;min-width:46px;}
+.nav-btn svg{width:22px;height:22px;stroke:#8a91a0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.nav-btn span{font-size:9px;color:#8a91a0;font-weight:600;}
+.nav-btn.active{background:var(--gl);}
+.nav-btn.active svg{stroke:var(--g);}
+.nav-btn.active span{color:var(--g);}
+
+.emer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 14px;}
+.emer-btn{border-radius:var(--radius);padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;border:none;transition:transform .1s;}
+.emer-btn:active{transform:scale(.95);}
+.emer-btn.panic{background:#fff0f0;border:1px solid rgba(192,57,43,0.18);}
+.emer-btn.medical{background:#f0f4ff;border:1px solid rgba(33,85,205,0.15);}
+.emer-btn.alert{background:var(--gl);border:1px solid var(--border);}
+.emer-btn svg{width:26px;height:26px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.emer-btn.panic svg{stroke:var(--red);}
+.emer-btn.medical svg{stroke:var(--blue);}
+.emer-btn.alert svg{stroke:var(--g);}
+.emer-btn span{font-size:10px;font-weight:700;color:var(--text);}
+
+.panel-wid{margin:0 14px;background:#fff;border-radius:var(--radius);border:0.5px solid var(--border);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.p-dot{width:8px;height:8px;border-radius:50%;background:var(--g);}
+.p-status{display:flex;align-items:center;gap:6px;background:var(--gl);padding:6px 12px;border-radius:20px;}
+.p-status span{font-size:11px;font-weight:700;color:var(--gd);}
+
+.quick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 14px;}
+.qi{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;}
+.qi-box{width:46px;height:46px;border-radius:13px;background:#fff;border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.qi-box svg{width:20px;height:20px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.qi span{font-size:9px;color:var(--text2);font-weight:600;}
+
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:0.5px solid var(--border);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-row span{font-size:13px;color:var(--text);}
+.tog{width:42px;height:24px;border-radius:12px;background:var(--g);position:relative;cursor:pointer;transition:background .2s;}
+.tog.off{background:#cdd1da;}
+.tog-thumb{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:all .2s;}
+.tog.off .tog-thumb{right:auto;left:3px;}
+
+.panic-outer{width:140px;height:140px;border-radius:50%;border:3px solid rgba(192,57,43,0.2);display:flex;align-items:center;justify-content:center;margin:24px auto 16px;}
+.panic-circ{width:118px;height:118px;border-radius:50%;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s;}
+.panic-circ:active{transform:scale(.95);}
+.panic-circ svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.panic-circ span{color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:4px;}
+
+.zone-arm{border-radius:var(--radius);padding:13px 15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border:0.5px solid var(--border);background:#fff;}
+.zone-arm.armed{background:var(--gl);}
+
+.instr-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:0.5px solid var(--border);cursor:pointer;}
+.instr-row:last-child{border-bottom:none;}
+.instr-row:active{background:#f7f8fa;}
+.instr-ico{width:38px;height:38px;border-radius:11px;background:var(--gl);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.instr-ico svg{width:19px;height:19px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.instr-txt h4{font-size:13px;font-weight:700;color:var(--text);}
+.instr-txt p{font-size:11px;color:var(--text2);margin-top:2px;}
+.chev svg{width:16px;height:16px;stroke:var(--text2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-left:auto;}
+
+.support-cta{margin:0 14px 10px;background:var(--g);border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+.support-cta svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.support-cta .cta-txt h3{color:#fff;font-size:14px;font-weight:700;}
+.support-cta .cta-txt p{color:rgba(255,255,255,0.75);font-size:12px;margin-top:2px;}
+.support-cta .arr svg{stroke:rgba(255,255,255,0.7);}
+
+.notif-item{display:flex;gap:12px;padding:13px 16px;border-bottom:0.5px solid var(--border);}
+.notif-item:last-child{border-bottom:none;}
+.ndot{width:8px;height:8px;border-radius:50%;background:var(--g);flex-shrink:0;margin-top:5px;}
+.ndot.read{background:transparent;border:1.5px solid var(--border);}
+.nt h4{font-size:13px;font-weight:700;color:var(--text);}
+.nt p{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.4;}
+.nt small{font-size:10px;color:var(--text2);margin-top:4px;display:block;}
+
+.tab-bar{display:flex;gap:8px;padding:12px 14px 0;overflow-x:auto;}
+.tab-btn{padding:7px 15px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;border:none;transition:all .12s;}
+.tab-btn.on{background:var(--g);color:#fff;}
+.tab-btn.off{background:#fff;color:var(--text2);border:0.5px solid var(--border);}
+
+/* Success overlay */
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:100;border-radius:40px;}
+.overlay.hidden{display:none;}
+.modal{background:#fff;border-radius:22px;padding:28px 22px;width:320px;text-align:center;}
+.modal .icon-circle{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;}
+.modal .icon-circle.success{background:#e8f5ee;}
+.modal .icon-circle.success svg{width:36px;height:36px;stroke:var(--g);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.modal .icon-circle.warn{background:#fff3e0;}
+.modal .icon-circle.warn svg{width:36px;height:36px;stroke:#e67e22;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.modal h3{font-size:17px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.modal p{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:20px;}
+.modal-btns{display:flex;flex-direction:column;gap:10px;}
+
+/* Form screens */
+.form-field{margin-bottom:14px;}
+.form-field label{display:block;font-size:12px;font-weight:700;color:var(--text2);margin-bottom:5px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:11px 13px;border:1px solid #d0d4dc;border-radius:10px;font-size:14px;color:var(--text);background:#fff;outline:none;transition:border-color .15s;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--g);}
+.form-field textarea{resize:vertical;min-height:70px;}
+
+/* greeting */
+.greeting{padding:16px 18px 4px;}
+.greeting h2{font-size:22px;font-weight:700;color:var(--text);}
+.greeting p{font-size:13px;color:var(--text2);margin-top:2px;}
+.banner{margin:12px 14px;background:var(--g);border-radius:var(--radius);padding:16px;}
+.banner h3{color:#fff;font-size:14px;font-weight:700;}
+.banner p{color:rgba(255,255,255,0.75);font-size:12px;margin-top:4px;}
+.banner-btn{display:inline-block;margin-top:10px;background:rgba(255,255,255,0.18);color:#fff;font-size:11px;font-weight:700;padding:5px 13px;border-radius:20px;border:1px solid rgba(255,255,255,0.3);cursor:pointer;}
+
+/* profile header */
+.prof-hdr{background:var(--g);padding:20px 18px 26px;}
+.prof-av{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,0.4);}
+.prof-name{color:#fff;font-size:18px;font-weight:700;margin-top:10px;}
+.prof-email{color:rgba(255,255,255,0.72);font-size:12px;margin-top:2px;}
+.prof-plan{background:rgba(255,255,255,0.18);color:rgba(255,255,255,0.9);font-size:11px;padding:3px 11px;border-radius:20px;display:inline-block;margin-top:8px;font-weight:700;}
+
+/* history list */
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:0.5px solid var(--border);}
+.hist-item:last-child{border-bottom:none;}
+.hi-left h4{font-size:13px;font-weight:700;color:var(--text);}
+.hi-left p{font-size:11px;color:var(--text2);margin-top:2px;}
+
+.zone-row{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:0.5px solid var(--border);}
+.zone-row:last-child{border-bottom:none;}
+.zdot{width:8px;height:8px;border-radius:50%;}
+.zdot.ok{background:var(--g);}
+.zdot.warn{background:#e67e22;}
+.zstat{display:flex;align-items:center;gap:6px;}
+
+/* booking form */
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.slot-btn{padding:10px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
+.slot-btn.sel{border-color:var(--g);background:var(--gl);color:var(--gd);}
+
+.contact-item{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:0.5px solid var(--border);}
+.contact-item:last-child{border-bottom:none;}
+
+/* Safe entry */
+.safe-entry-item{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:0.5px solid var(--border);}
+.safe-entry-item:last-child{border-bottom:none;}
+</style>
+</head>
+<body>
+
+<div class="phone" id="app">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>&#9646;&#9646;&#9646; Wi-Fi 100%</span>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <span class="logo-text">Fidelity</span>
+      <span class="logo-badge">SUPER APP</span>
+    </div>
+    <div class="user-pill" onclick="goScreen('notifs')">
+      <div class="uav">J</div>
+      <span>Joe</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+    </div>
+  </div>
+
+  <!-- SCROLLABLE CONTENT -->
+  <div class="content" id="content">
+
+    <!-- ===== HOME ===== -->
+    <div class="screen active" id="s-home">
+      <div class="greeting">
+        <h2>Good morning, Joe</h2>
+        <p>Wednesday, 13 May 2026 &middot; All systems secure</p>
+      </div>
+      <div class="banner">
+        <h3>Upgrade to Premium</h3>
+        <p>Get armed response dispatched to your GPS location instantly.</p>
+        <div class="banner-btn" onclick="goScreen('profile')">Know More</div>
+      </div>
+
+      <div class="sec-label">Emergency Actions</div>
+      <div class="emer-grid">
+        <div class="emer-btn panic" onclick="triggerPanic()">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>PANIC</span>
+        </div>
+        <div class="emer-btn medical" onclick="goScreen('medical')">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>MEDICAL</span>
+        </div>
+        <div class="emer-btn alert" onclick="goScreen('personalert')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>ALERT</span>
+        </div>
+      </div>
+
+      <div class="sec-label">Panel Status</div>
+      <div class="panel-wid">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);">Main Residence Panel</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px;">Zone A &middot; 12 Fidelity Drive</div>
+        </div>
+        <div class="p-status"><div class="p-dot"></div><span>Armed</span></div>
+      </div>
+
+      <div class="sec-label">Quick Actions</div>
+      <div class="quick-grid">
+        <div class="qi" onclick="goScreen('notifs')">
+          <div class="qi-box"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+          <span>Notifs</span>
+        </div>
+        <div class="qi" onclick="showModal('promo')">
+          <div class="qi-box"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <span>Marketing</span>
+        </div>
+        <div class="qi" onclick="goScreen('sales')">
+          <div class="qi-box"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
+          <span>Sales</span>
+        </div>
+        <div class="qi" onclick="showModal('msgs')">
+          <div class="qi-box"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <span>Messages</span>
+        </div>
+        <div class="qi" onclick="goScreen('settings')">
+          <div class="qi-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+          <span>Settings</span>
+        </div>
+      </div>
+
+      <div class="sec-label">Recent Activity</div>
+      <div class="card">
+        <div class="notif-item"><div class="ndot read"></div><div class="nt"><h4>Panel Disarmed</h4><p>Zone A disarmed by Joe at 07:14</p><small>Today, 07:14</small></div></div>
+        <div class="notif-item"><div class="ndot read"></div><div class="nt"><h4>Test Alarm Completed</h4><p>System test passed successfully</p><small>Yesterday, 14:32</small></div></div>
+      </div>
+    </div>
+
+    <!-- ===== PANIC SCREEN (Module 4 full) ===== -->
+    <div class="screen" id="s-panic">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <h2>Personal Panic</h2>
+        <p>Press and hold the button or shake device to trigger</p>
+      </div>
+
+      <div class="panic-outer">
+        <div class="panic-circ" onclick="triggerPanic()">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>HOLD</span>
+        </div>
+      </div>
+
+      <div class="sec-label">Alert Settings</div>
+      <div class="card">
+        <div class="toggle-row"><span>GPS Transmission</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>Shake to Trigger</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>Video Recording</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>Vibrate on Receipt</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+      </div>
+
+      <div class="sec-label">Config</div>
+      <div class="card">
+        <div class="row"><span class="lbl">Press Duration</span><span class="val">3 seconds</span></div>
+        <div class="row"><span class="lbl">Camera Priority</span><span class="val">Front</span></div>
+        <div class="row"><span class="lbl">Clips per Alert</span><span class="val">3 clips</span></div>
+        <div class="row"><span class="lbl">Clip Length</span><span class="val">30 sec</span></div>
+      </div>
+
+      <div class="sec-label">Emergency Contacts</div>
+      <div class="card">
+        <div class="contact-item">
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Sarah Smith</div><div style="font-size:11px;color:var(--text2);">+27 83 555 0200</div></div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+        <div style="padding:12px 16px;">
+          <button class="btn btn-outline" onclick="goScreen('add-contact')">+ Add Emergency Contact</button>
+        </div>
+      </div>
+
+      <div class="sec-label">Test Alarm</div>
+      <div class="card card-pad" style="background:var(--gl);border-color:var(--border);">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5a2 2 0 00-2 2v4m6-4h10a2 2 0 012 2v4m-2-4v4"/></svg>
+          <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--text);">Run Test Alarm</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">Simulate full alert with GPS + video</div></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" onclick="goScreen('test-alarm')" style="cursor:pointer"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+      <div style="padding:0 14px 16px;">
+        <button class="btn btn-outline" onclick="goScreen('test-alarm')" style="margin-top:8px;">View Test Report</button>
+      </div>
+    </div>
+
+    <!-- ===== ADD CONTACT ===== -->
+    <div class="screen" id="s-add-contact">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('panic')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Add Emergency Contact</h2><p>Contact alerted on panic activation</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Full Name</label><input type="text" placeholder="e.g. John Doe"></div>
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        <div class="form-field"><label>Email Address</label><input type="email" placeholder="email@example.com"></div>
+        <div class="form-field"><label>Relationship</label><select><option>Spouse</option><option>Parent</option><option>Sibling</option><option>Friend</option><option>Other</option></select></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Contact saved successfully','Sarah Smith added as emergency contact.')">Save Contact</button>
+      </div>
+    </div>
+
+    <!-- ===== TEST ALARM ===== -->
+    <div class="screen" id="s-test-alarm">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('panic')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Test Alarm</h2><p>Simulate a full alert to verify your setup</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Test Duration (seconds)</label><input type="number" value="30" min="10" max="120"></div>
+        <div class="form-field"><label>Include Video Clips</label><select><option>Yes – 3 clips</option><option>Yes – 1 clip</option><option>No</option></select></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Test alarm sent','GPS data and 3 video clips transmitted. Check your Test Report below.')">Start Test</button>
+      </div>
+      <div class="sec-label">Last Test Report</div>
+      <div class="card">
+        <div class="row"><span class="lbl">Alert Timestamp</span><span class="val">13 May 09:14:22</span></div>
+        <div class="row"><span class="lbl">GPS Logged</span><span class="val">-26.1952, 28.0340</span></div>
+        <div class="row"><span class="lbl">Clips Sent</span><span class="val">3 clips</span></div>
+        <div class="row"><span class="lbl">Acknowledgement</span><span class="pill pill-g">Received</span></div>
+      </div>
+    </div>
+
+    <!-- ===== MEDICAL ===== -->
+    <div class="screen" id="s-medical">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Medical Emergency</h2><p>Dialling nearest hospital based on your location</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;text-align:center;">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:12px auto;display:block"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;">Netcare 911</div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:16px;">Nearest hospital &middot; 0.8 km away</div>
+        <div style="font-size:22px;font-weight:700;color:var(--blue);margin-bottom:20px;">082 911</div>
+        <button class="btn" style="background:var(--blue);color:#fff;margin-bottom:10px;" onclick="showSuccessModal('Call Initiated','Connecting to Netcare 911. Stay calm.')">Call Now</button>
+        <button class="btn btn-outline" onclick="goScreen('home')">Cancel</button>
+      </div>
+    </div>
+
+    <!-- ===== PERSONAL ALERT ===== -->
+    <div class="screen" id="s-personalert">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Personal Alert</h2><p>Send your GPS location to the monitoring centre</p>
+      </div>
+      <div style="padding:24px 14px 0;text-align:center;">
+        <div class="panic-outer" style="border-color:rgba(26,122,60,0.25);">
+          <div class="panic-circ" style="background:var(--g);" onclick="triggerPersonalAlert()">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>HOLD</span>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:16px;">Press and hold to trigger personal alert</div>
+      </div>
+      <div class="card card-pad">
+        <div class="toggle-row"><span>Shake to Trigger</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>GPS Continuous Tracking</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>Auto Video Record</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ===== INTRUDER DETECTION ===== -->
+    <div class="screen" id="s-intruder">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Intruder Detection</h2><p>Panel &middot; Zones &middot; Alarm History</p>
+      </div>
+
+      <div class="sec-label">Partitions</div>
+      <div style="padding:0 14px;">
+        <div class="zone-arm armed">
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Zone A – Main House</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">8 sensors active</div></div>
+          <span class="pill pill-g">Armed</span>
+        </div>
+        <div class="zone-arm">
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Zone B – Garage</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">3 sensors active</div></div>
+          <span class="pill pill-gray">Disarmed</span>
+        </div>
+      </div>
+
+      <div class="sec-label">Zone Status</div>
+      <div class="card">
+        <div class="zone-row"><span style="font-size:13px;font-weight:600;color:var(--text);">Front Door</span><div class="zstat"><div class="zdot ok"></div><span style="font-size:12px;font-weight:700;color:var(--gd);">Secure</span></div></div>
+        <div class="zone-row"><span style="font-size:13px;font-weight:600;color:var(--text);">Back Door</span><div class="zstat"><div class="zdot ok"></div><span style="font-size:12px;font-weight:700;color:var(--gd);">Secure</span></div></div>
+        <div class="zone-row"><span style="font-size:13px;font-weight:600;color:var(--text);">Lounge PIR</span><div class="zstat"><div class="zdot warn"></div><span style="font-size:12px;font-weight:700;color:#c0392b;">Fault</span></div></div>
+        <div class="zone-row"><span style="font-size:13px;font-weight:600;color:var(--text);">Garage Door</span><div class="zstat"><div class="zdot ok"></div><span style="font-size:12px;font-weight:700;color:var(--gd);">Bypassed</span></div></div>
+      </div>
+
+      <div class="sec-label">Actions</div>
+      <div class="card">
+        <div class="instr-row" onclick="goScreen('arm-schedule')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="instr-txt"><h4>Arm/Disarm Schedule</h4><p>Set automated open and close times</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('register-panel')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <div class="instr-txt"><h4>Register New Panel</h4><p>Scan QR or enter 8-digit device ID</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('alarm-history')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+          <div class="instr-txt"><h4>Alarm History</h4><p>Full event log by date &amp; signal type</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== REGISTER PANEL ===== -->
+    <div class="screen" id="s-register-panel">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('intruder')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Register Panel</h2><p>Scan QR code or enter device number manually</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div style="background:var(--gl);border-radius:12px;padding:20px;text-align:center;margin-bottom:16px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <div style="font-size:13px;font-weight:700;color:var(--gd);margin-top:10px;">Tap to Scan QR Code</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Point camera at panel QR sticker</div>
+        </div>
+        <div style="text-align:center;font-size:12px;color:var(--text2);margin-bottom:14px;">— or enter manually —</div>
+        <div class="form-field"><label>8-Digit Device Number</label><input type="text" placeholder="e.g. 00284751" maxlength="8"></div>
+        <div class="form-field"><label>Partition Name</label><input type="text" placeholder="e.g. Main House"></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Panel Registered','Device FDL-00284751 linked to your account.')">Register Panel</button>
+      </div>
+    </div>
+
+    <!-- ===== ARM SCHEDULE ===== -->
+    <div class="screen" id="s-arm-schedule">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('intruder')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Arm/Disarm Schedule</h2><p>Automated open and close times per day</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Partition</label><select><option>Zone A – Main House</option><option>Zone B – Garage</option></select></div>
+        <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;">ARM TIME</div>
+        <div class="form-field"><label>Arm at</label><input type="time" value="22:00"></div>
+        <div style="font-size:12px;font-weight:700;color:var(--text2);margin:10px 0 10px;">DISARM TIME</div>
+        <div class="form-field"><label>Disarm at</label><input type="time" value="06:00"></div>
+        <div class="form-field"><label>Days Active</label><select><option>Weekdays</option><option>Weekends</option><option>Every day</option><option>Custom</option></select></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Schedule Saved','Zone A will arm at 22:00 and disarm at 06:00 on weekdays.')">Save Schedule</button>
+      </div>
+    </div>
+
+    <!-- ===== ALARM HISTORY ===== -->
+    <div class="screen" id="s-alarm-history">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('intruder')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Alarm History</h2><p>Full signal event log</p>
+      </div>
+      <div class="sec-label">Filter by date range &amp; type</div>
+      <div class="card card-pad">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div class="form-field" style="margin:0"><label>From</label><input type="date" value="2026-05-01"></div>
+          <div class="form-field" style="margin:0"><label>To</label><input type="date" value="2026-05-13"></div>
+        </div>
+        <div class="form-field" style="margin-bottom:0"><label>Signal Type</label><select><option>All</option><option>Alarm</option><option>Test</option><option>Arm/Disarm</option></select></div>
+      </div>
+      <div class="card">
+        <div class="hist-item"><div class="hi-left"><h4>Zone A Triggered</h4><p>Front Door &middot; 11 May 2026 08:32</p></div><span class="pill pill-g">Resolved</span></div>
+        <div class="hist-item"><div class="hi-left"><h4>Test Signal</h4><p>System Test &middot; 8 May 2026 14:10</p></div><span class="pill pill-b">Test</span></div>
+        <div class="hist-item"><div class="hi-left"><h4>Zone B Armed</h4><p>Garage &middot; 7 May 2026 22:01</p></div><span class="pill pill-g">Armed</span></div>
+        <div class="hist-item"><div class="hi-left"><h4>Zone A Disarmed</h4><p>Main House &middot; 7 May 2026 06:05</p></div><span class="pill pill-gray">Disarmed</span></div>
+      </div>
+    </div>
+
+    <!-- ===== SECURITY MANAGEMENT ===== -->
+    <div class="screen" id="s-security">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Security Management</h2><p>Site instructions &amp; preferences</p>
+      </div>
+      <div class="sec-label">Site Instructions</div>
+      <div class="card">
+        <div class="instr-row" onclick="goScreen('holiday')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><path d="M3 17l9-13 9 13H3z"/><line x1="12" y1="4" x2="12" y2="2"/></svg></div>
+          <div class="instr-txt"><h4>Holiday Instructions</h4><p>Keyholder, patrol &amp; special notes</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="showSuccessModal('Test Initiated','Live system test started. Results in ~5 minutes.')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="instr-txt"><h4>Test Security System</h4><p>Initiate a live system test</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('site-instructions')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+          <div class="instr-txt"><h4>Site Instructions</h4><p>Dogs, staff, medical, access details</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('cancel-pwd')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <div class="instr-txt"><h4>Cancellation Password</h4><p>Site &amp; personal panic passcode</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('callflow')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 0114 9.69a19.79 19.79 0 013.07-8.63A2 2 0 0119.1 0h3a2 2 0 012 1.72 12.84 12.84 0 01.7 2.81 16 16 0 01.45 2.57 16 16 0 01-3.32 11.82"/><polyline points="9 11 12 14 22 4"/></svg></div>
+          <div class="instr-txt"><h4>Custom Call Flow</h4><p>Keyholder contact sequence &amp; timing</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('safe-entry')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="instr-txt"><h4>Safe Entry Request</h4><p>Log entry/exit with vehicle details</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+      <div class="sec-label">Keyholder Details</div>
+      <div class="card">
+        <div class="contact-item">
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Sarah Smith</div><div style="font-size:11px;color:var(--text2);">Primary &middot; +27 83 555 0200</div></div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+        <div style="padding:12px 16px;">
+          <button class="btn btn-outline" onclick="goScreen('add-keyholder')">+ Add Keyholder</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HOLIDAY INSTRUCTIONS ===== -->
+    <div class="screen" id="s-holiday">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('security')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Holiday Instructions</h2><p>Notify monitoring of your absence</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="form-field"><label>From Date</label><input type="date"></div>
+          <div class="form-field"><label>To Date</label><input type="date"></div>
+        </div>
+        <div class="form-field"><label>Keyholder Name</label><input type="text" placeholder="Full name"></div>
+        <div class="form-field"><label>Keyholder Contact</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        <div class="form-field"><label>Emergency Contact</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        <div class="form-field"><label>Special Instructions</label><textarea placeholder="e.g. Please water the plants..."></textarea></div>
+        <div class="form-field"><label>Paid Patrol</label><select><option>None</option><option>Once-off patrol</option><option>Daily patrol</option><option>Custom</option></select></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Holiday Instructions Saved','Monitoring centre notified. Ref: HOL-2026-0042.')">Submit Instructions</button>
+      </div>
+    </div>
+
+    <!-- ===== SITE INSTRUCTIONS ===== -->
+    <div class="screen" id="s-site-instructions">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('security')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Site Instructions</h2><p>Dogs, staff, medical &amp; access details</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Dogs on Site</label><input type="text" placeholder="Name(s) and size"></div>
+        <div class="form-field"><label>Domestic Worker</label><input type="text" placeholder="Name, ID number, days on duty"></div>
+        <div class="form-field"><label>Medical Condition</label><input type="text" placeholder="Condition, medication, allergies"></div>
+        <div class="form-field"><label>Access Type</label><select><option>Armed Response Padlock</option><option>Barrel Lock</option><option>Digipad</option><option>Lock Box</option><option>Secure Gate</option></select></div>
+        <div class="form-field"><label>Distress Word</label><input type="text" placeholder="Secret word to signal distress"></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Site Instructions Updated','Changes saved to your profile and CRM.')">Save Instructions</button>
+      </div>
+    </div>
+
+    <!-- ===== CANCELLATION PASSWORD ===== -->
+    <div class="screen" id="s-cancel-pwd">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('security')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Cancellation Password</h2><p>Used to cancel alarms with the monitoring centre</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Current Password</label><input type="password" placeholder="Enter current password"></div>
+        <div class="form-field"><label>New Cancellation Password</label><input type="password" placeholder="Min 6 characters"></div>
+        <div class="form-field"><label>Confirm New Password</label><input type="password" placeholder="Repeat new password"></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Password Updated','Your alarm cancellation password has been changed.')">Update Password</button>
+      </div>
+    </div>
+
+    <!-- ===== CUSTOM CALL FLOW ===== -->
+    <div class="screen" id="s-callflow">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('security')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Custom Call Flow</h2><p>Order &amp; timing of monitoring centre contacts</p>
+      </div>
+      <div class="sec-label">Contact Sequence</div>
+      <div class="card">
+        <div class="row"><span class="lbl">1st Contact</span><span class="val">Joe Smith (Owner)</span></div>
+        <div class="row"><span class="lbl">2nd Contact</span><span class="val">Sarah Smith</span></div>
+        <div class="row"><span class="lbl">3rd Contact</span><span class="val">Armed Response Unit</span></div>
+        <div class="row"><span class="lbl">Wait per contact</span><span class="val">30 seconds</span></div>
+      </div>
+      <div class="card card-pad">
+        <div class="form-field"><label>Add Contact to Flow</label><input type="text" placeholder="Name and phone number"></div>
+        <div class="form-field"><label>Wait Time (seconds)</label><input type="number" value="30"></div>
+        <div class="toggle-row" style="padding:0 0 12px"><span>Virtual Agent Service</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Call Flow Saved','Your custom call sequence has been updated.')">Save Call Flow</button>
+      </div>
+    </div>
+
+    <!-- ===== SAFE ENTRY ===== -->
+    <div class="screen" id="s-safe-entry">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('security')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Safe Entry Request</h2><p>Log your entry or exit with vehicle details</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Date &amp; Time</label><input type="datetime-local"></div>
+        <div class="form-field"><label>Status</label><select><option>Entering Premises</option><option>Leaving Premises</option></select></div>
+        <div class="form-field"><label>Contact Name</label><input type="text" placeholder="Person entering/exiting"></div>
+        <div class="form-field"><label>Contact Number</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        <div class="form-field"><label>Vehicle Registration</label><input type="text" placeholder="e.g. GP 123-456"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="form-field"><label>Make</label><input type="text" placeholder="Toyota"></div>
+          <div class="form-field"><label>Model</label><input type="text" placeholder="Fortuner"></div>
+        </div>
+        <div class="form-field"><label>Colour</label><input type="text" placeholder="Silver"></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Safe Entry Logged','Your request has been submitted to the monitoring centre.')">Submit Request</button>
+      </div>
+      <div class="sec-label">Safe Entry History</div>
+      <div class="card">
+        <div class="safe-entry-item"><div><div style="font-size:13px;font-weight:700;color:var(--text);">Entering – 12 May 07:30</div><div style="font-size:11px;color:var(--text2);">Toyota Fortuner GP 123-456</div></div><span class="pill pill-g">Confirmed</span></div>
+        <div class="safe-entry-item"><div><div style="font-size:13px;font-weight:700;color:var(--text);">Leaving – 11 May 08:00</div><div style="font-size:11px;color:var(--text2);">Toyota Fortuner GP 123-456</div></div><span class="pill pill-g">Confirmed</span></div>
+      </div>
+    </div>
+
+    <!-- ===== ADD KEYHOLDER ===== -->
+    <div class="screen" id="s-add-keyholder">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('security')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Add Keyholder</h2><p>Person authorised to access the premises</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Full Name</label><input type="text" placeholder="e.g. John Doe"></div>
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        <div class="form-field"><label>ID Number</label><input type="text" placeholder="South African ID / Passport"></div>
+        <div class="form-field"><label>Priority</label><select><option>Primary</option><option>Secondary</option><option>Tertiary</option></select></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Keyholder Added','New keyholder saved and linked to your site.')">Add Keyholder</button>
+      </div>
+    </div>
+
+    <!-- ===== TECHNICAL SUPPORT ===== -->
+    <div class="screen" id="s-support">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Technical Support</h2><p>Bookings &middot; History &middot; Self-Help</p>
+      </div>
+      <div class="support-cta" onclick="goScreen('book-tech')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+        <div class="cta-txt"><h3>Book a Technician</h3><p>Choose fault type, date &amp; slot</p></div>
+        <div class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+      <div class="card">
+        <div class="instr-row" onclick="goScreen('selfhelp')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div class="instr-txt"><h4>Self-Help &amp; Troubleshoot</h4><p>Alarms, CCTV &amp; other systems</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('call-history')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="instr-txt"><h4>Technical Call History</h4><p>Past calls &middot; invoices &middot; feedback</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('patrol')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="instr-txt"><h4>Patrol Requests</h4><p>Visibility &amp; paid patrol scheduling</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="goScreen('invoices')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div class="instr-txt"><h4>My Invoices &amp; Payments</h4><p>View, pay &amp; manage invoices</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+      <div class="sec-label">Upcoming Service</div>
+      <div class="card card-pad">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:44px;height:44px;background:var(--gl);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+            <span style="font-size:10px;color:var(--g);font-weight:700;">MAY</span>
+            <span style="font-size:18px;color:var(--g);font-weight:700;line-height:1.1;">20</span>
+          </div>
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Alarm System Service</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">AM Slot &middot; Ref: SVC-2025-00847</div><span class="pill pill-g" style="margin-top:6px;">Confirmed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BOOK TECHNICIAN ===== -->
+    <div class="screen" id="s-book-tech">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('support')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Book a Technician</h2><p>Schedule a service visit</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>System Type</label><select><option>Alarm</option><option>CCTV</option><option>Electric Fence</option><option>Access Control</option><option>Other</option></select></div>
+        <div class="form-field"><label>Sub-Category</label><select><option>Fault / Not Working</option><option>New Installation</option><option>Upgrade</option><option>Maintenance</option></select></div>
+        <div class="form-field"><label>Fault Description</label><textarea placeholder="Describe the problem..."></textarea></div>
+        <div class="form-field"><label>Preferred Date</label><input type="date"></div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;">Time Slot</label>
+          <div class="slot-grid">
+            <button class="slot-btn sel" onclick="selectSlot(this)">AM (08:00 – 12:00)</button>
+            <button class="slot-btn" onclick="selectSlot(this)">PM (13:00 – 17:00)</button>
+          </div>
+        </div>
+        <div class="form-field"><label>Additional Instructions</label><input type="text" placeholder="Access code, gate info, etc."></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Booking Confirmed','Ref: SVC-2026-00913. You'll receive confirmation shortly.')">Confirm Booking</button>
+      </div>
+    </div>
+
+    <!-- ===== SELF HELP ===== -->
+    <div class="screen" id="s-selfhelp">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('support')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Self-Help &amp; Troubleshoot</h2><p>Step-by-step diagnostics</p>
+      </div>
+      <div class="card">
+        <div class="instr-row" onclick="showSuccessModal('Alarm Diagnostics','Step 1: Check panel power. Step 2: Verify all zones. Step 3: Test siren. Est. 5 min.')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>
+          <div class="instr-txt"><h4>Alarm System</h4><p>~5 min &middot; 6 steps</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="showSuccessModal('CCTV Diagnostics','Step 1: Check NVR power. Step 2: Test camera feeds. Step 3: Check network connection. Est. 8 min.')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+          <div class="instr-txt"><h4>CCTV System</h4><p>~8 min &middot; 9 steps</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="instr-row" onclick="showSuccessModal('Access Control Diagnostics','Step 1: Test keypad. Step 2: Check power supply. Step 3: Verify door strike. Est. 6 min.')">
+          <div class="instr-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <div class="instr-txt"><h4>Access Control</h4><p>~6 min &middot; 7 steps</p></div>
+          <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CALL HISTORY ===== -->
+    <div class="screen" id="s-call-history">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('support')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Technical Call History</h2><p>All past service calls</p>
+      </div>
+      <div class="card">
+        <div class="hist-item"><div class="hi-left"><h4>Alarm Fault – SVC-00847</h4><p>20 May 2026 &middot; Tech: Mike D.</p></div><span class="pill pill-g">Completed</span></div>
+        <div class="hist-item"><div class="hi-left"><h4>CCTV Installation – SVC-00721</h4><p>14 Mar 2026 &middot; Tech: Siya K.</p></div><span class="pill pill-g">Completed</span></div>
+        <div class="hist-item"><div class="hi-left"><h4>Panel Upgrade – SVC-00614</h4><p>05 Jan 2026 &middot; Tech: Lisa M.</p></div><span class="pill pill-b">Invoiced</span></div>
+      </div>
+    </div>
+
+    <!-- ===== PATROL ===== -->
+    <div class="screen" id="s-patrol">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('support')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Patrol Requests</h2><p>Visibility &amp; paid patrol scheduling</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Patrol Type</label><select><option>Visibility Patrol</option><option>Paid Patrol – Once-Off</option><option>Paid Patrol – Monthly</option></select></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="form-field"><label>Start Date</label><input type="date"></div>
+          <div class="form-field"><label>End Date</label><input type="date"></div>
+        </div>
+        <div class="form-field"><label>Number of Patrols</label><input type="number" value="3" min="1"></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Patrol Scheduled','Your patrol request has been submitted.')">Submit Patrol Request</button>
+      </div>
+      <div class="sec-label">Active Patrols</div>
+      <div class="card">
+        <div class="hist-item"><div class="hi-left"><h4>Visibility Patrol</h4><p>1 – 31 May 2026 &middot; Daily</p></div><span class="pill pill-g">Active</span></div>
+      </div>
+    </div>
+
+    <!-- ===== INVOICES ===== -->
+    <div class="screen" id="s-invoices">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('support')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>My Invoices</h2><p>Total outstanding: R 485.00</p>
+      </div>
+      <div class="card">
+        <div class="hist-item"><div class="hi-left"><h4>INV-2026-0052</h4><p>May 2026 Monthly &middot; R 485.00</p></div><span class="pill pill-r">Due</span></div>
+        <div class="hist-item"><div class="hi-left"><h4>INV-2026-0038</h4><p>Apr 2026 Monthly &middot; R 485.00</p></div><span class="pill pill-g">Paid</span></div>
+        <div class="hist-item"><div class="hi-left"><h4>INV-2026-0021</h4><p>Mar 2026 Monthly &middot; R 485.00</p></div><span class="pill pill-g">Paid</span></div>
+      </div>
+      <div style="padding:0 14px 14px;">
+        <button class="btn btn-g" onclick="showSuccessModal('Payment Initiated','Redirecting to pay@ secure gateway for R 485.00.')">Pay Outstanding – R 485.00</button>
+      </div>
+    </div>
+
+    <!-- ===== SALES ===== -->
+    <div class="screen" id="s-sales">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Sales &amp; Enquiries</h2><p>Quotes, leads &amp; appointments</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Product of Interest</label><select><option>CCTV Package</option><option>Smart Alarm Upgrade</option><option>Electric Fence</option><option>Access Control</option><option>Premium Plan</option></select></div>
+        <div class="form-field"><label>Enquiry Type</label><select><option>Request a Callback</option><option>Show Interest</option></select></div>
+        <div class="form-field"><label>Best Time to Call</label><select><option>Morning (08:00–12:00)</option><option>Afternoon (12:00–17:00)</option></select></div>
+        <div class="form-field"><label>Notes</label><textarea placeholder="Any additional details..."></textarea></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Enquiry Submitted','A sales agent will contact you within 24 hours.')">Submit Enquiry</button>
+      </div>
+    </div>
+
+    <!-- ===== PROFILE ===== -->
+    <div class="screen" id="s-profile">
+      <div class="prof-hdr">
+        <div class="prof-av">J</div>
+        <div class="prof-name">Joe Smith</div>
+        <div class="prof-email">joe.smith@email.com</div>
+        <span class="prof-plan">Freemium Plan</span>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn on">Personal Info</button>
+        <button class="tab-btn off" onclick="goScreen('vehicle')">Vehicle</button>
+        <button class="tab-btn off" onclick="goScreen('medinfo')">Medical</button>
+        <button class="tab-btn off" onclick="goScreen('secondary')">Secondary</button>
+      </div>
+      <div class="sec-label">Personal Details</div>
+      <div class="card">
+        <div class="row"><span class="lbl">Full Name</span><span class="val">Joe Smith</span></div>
+        <div class="row"><span class="lbl">Phone</span><span class="val">+27 82 555 0100</span></div>
+        <div class="row"><span class="lbl">Date of Birth</span><span class="val">15 Mar 1988</span></div>
+        <div class="row"><span class="lbl">Gender</span><span class="val">Male</span></div>
+        <div class="row"><span class="lbl">Occupation</span><span class="val">Engineer</span></div>
+        <div class="row"><span class="lbl">Email</span><span class="val" style="color:var(--text2);">joe.smith@email.com</span></div>
+      </div>
+      <div class="sec-label">Address &amp; Plan</div>
+      <div class="card">
+        <div class="row"><span class="lbl">Address</span><span class="val">12 Fidelity Drive</span></div>
+        <div class="row"><span class="lbl">City</span><span class="val">Johannesburg</span></div>
+        <div class="row"><span class="lbl">Plan</span><span class="pill pill-g">Freemium</span></div>
+        <div class="row"><span class="lbl">ERB Status</span><span class="pill pill-g">Clear</span></div>
+      </div>
+      <div style="padding:0 14px 14px;">
+        <button class="btn btn-outline" style="margin-bottom:8px;" onclick="showSuccessModal('Relocation Request Submitted','Your new address will be reviewed within 24 hours.')">Submit Relocation Request</button>
+        <button class="btn btn-g" onclick="showSuccessModal('Plan Upgrade','Redirecting to Premium upgrade flow...')">Upgrade to Premium</button>
+      </div>
+    </div>
+
+    <!-- ===== VEHICLE ===== -->
+    <div class="screen" id="s-vehicle">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('profile')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Vehicle Details</h2><p>Registered vehicles on your account</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Make</label><input type="text" placeholder="e.g. Toyota" value="Toyota"></div>
+        <div class="form-field"><label>Model</label><input type="text" placeholder="e.g. Fortuner" value="Fortuner"></div>
+        <div class="form-field"><label>Colour</label><input type="text" placeholder="e.g. Silver" value="Silver"></div>
+        <div class="form-field"><label>Registration Number</label><input type="text" placeholder="GP 123-456" value="GP 123-456"></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Vehicle Updated','Vehicle details saved to your profile.')">Save Vehicle</button>
+      </div>
+    </div>
+
+    <!-- ===== MEDICAL INFO ===== -->
+    <div class="screen" id="s-medinfo">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('profile')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Medical Information</h2><p>Shared with responders in an emergency</p>
+      </div>
+      <div class="card card-pad" style="margin-top:14px;">
+        <div class="form-field"><label>Medical Condition(s)</label><textarea placeholder="e.g. Diabetic, Hypertension">Hypertension</textarea></div>
+        <div class="form-field"><label>Current Medication</label><textarea placeholder="List current medications">Amlodipine 5mg daily</textarea></div>
+        <div class="form-field"><label>Allergies</label><input type="text" placeholder="e.g. Penicillin" value="Penicillin"></div>
+        <div class="form-field"><label>Blood Type</label><select><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>AB+</option></select></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Medical Info Saved','Your medical profile has been updated.')">Save Medical Info</button>
+      </div>
+    </div>
+
+    <!-- ===== SECONDARY ACCOUNTS ===== -->
+    <div class="screen" id="s-secondary">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('profile')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Secondary Accounts</h2><p>Manage sub-users linked to your account</p>
+      </div>
+      <div class="sec-label">Current Secondary Users</div>
+      <div class="card">
+        <div class="contact-item">
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Sarah Smith</div><div style="font-size:11px;color:var(--text2);">Customer · Panel · FindU · Valid until Dec 2026</div></div>
+          <span class="pill pill-g">Active</span>
+        </div>
+      </div>
+      <div class="card card-pad">
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;">Add Secondary User</div>
+        <div class="form-field"><label>Full Name</label><input type="text" placeholder="e.g. Tom Smith"></div>
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        <div class="form-field"><label>User Type</label><select><option>Family Member</option><option>Employee</option><option>Contractor</option></select></div>
+        <div class="form-field"><label>Service Access</label><select><option>Customer + Panel</option><option>Customer only</option><option>Panel only</option><option>FindU only</option><option>All Access</option></select></div>
+        <div class="form-field"><label>Valid Until</label><input type="date"></div>
+        <button class="btn btn-g" onclick="showSuccessModal('Secondary User Added','New user linked to your account successfully.')">Add User</button>
+      </div>
+    </div>
+
+    <!-- ===== NOTIFICATIONS ===== -->
+    <div class="screen" id="s-notifs">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Notifications</h2><p>3 unread</p>
+      </div>
+      <div class="tab-bar"><button class="tab-btn on">All</button><button class="tab-btn off">Unread</button><button class="tab-btn off">Read</button></div>
+      <div class="card" style="margin-top:10px;">
+        <div class="notif-item"><div class="ndot"></div><div class="nt"><h4>Alarm Triggered – Zone A</h4><p>Front door sensor triggered. Armed response dispatched.</p><small>Today, 08:42</small></div></div>
+        <div class="notif-item"><div class="ndot"></div><div class="nt"><h4>Booking Confirmed</h4><p>Technician visit 20 May (AM) confirmed. Ref: SVC-2025-00847</p><small>Yesterday, 14:12</small></div></div>
+        <div class="notif-item"><div class="ndot"></div><div class="nt"><h4>Upgrade Available</h4><p>Unlock Premium for armed GPS response.</p><small>12 May, 10:00</small></div></div>
+        <div class="notif-item"><div class="ndot read"></div><div class="nt"><h4>Panel Disarmed</h4><p>Zone A disarmed by Joe at 07:14</p><small>12 May, 07:14</small></div></div>
+        <div class="notif-item"><div class="ndot read"></div><div class="nt"><h4>Invoice Ready</h4><p>May invoice of R 485.00 available.</p><small>1 May, 09:00</small></div></div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS ===== -->
+    <div class="screen" id="s-settings">
+      <div class="scr-header">
+        <button class="back-btn" onclick="goScreen('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
+        <h2>Settings</h2><p>All app preferences in one place</p>
+      </div>
+      <div class="sec-label">Security</div>
+      <div class="card">
+        <div class="toggle-row"><span>Biometric Login</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>4-Digit PIN</span><div class="tog off" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+      </div>
+      <div class="sec-label">Personal Panic</div>
+      <div class="card">
+        <div class="toggle-row"><span>Vibrate on Signal Receipt</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>Shake to Trigger</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="toggle-row"><span>Video Recording</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+        <div class="row"><span class="lbl">Press-and-Hold Duration</span><span class="val">3 sec</span></div>
+        <div class="row"><span class="lbl">Camera Priority</span><span class="val">Front</span></div>
+      </div>
+      <div class="sec-label">Content</div>
+      <div class="card">
+        <div class="toggle-row"><span>Promotional Content</span><div class="tog" onclick="toggleTog(this)"><div class="tog-thumb"></div></div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="goScreen('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" id="nav-panic" onclick="goScreen('panic')">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Panic</span>
+    </button>
+    <button class="nav-btn" id="nav-intruder" onclick="goScreen('intruder')">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+      <span>Intruder</span>
+    </button>
+    <button class="nav-btn" id="nav-security" onclick="goScreen('security')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      <span>Manage</span>
+    </button>
+    <button class="nav-btn" id="nav-support" onclick="goScreen('support')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Support</span>
+    </button>
+    <button class="nav-btn" id="nav-profile" onclick="goScreen('profile')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </button>
+    <button class="nav-btn" id="nav-notifs" onclick="goScreen('notifs')">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span>Alerts</span>
+    </button>
+  </nav>
+
+  <!-- OVERLAYS -->
+
+  <!-- Panic triggered overlay -->
+  <div class="overlay hidden" id="ov-panic">
+    <div class="modal">
+      <div class="icon-circle success">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3>Panic Created Successfully</h3>
+      <p>Alert sent to Fidelity monitoring centre. Armed response has been notified. GPS coordinates are being transmitted.</p>
+      <div style="background:#fdeaea;border-radius:10px;padding:10px 12px;margin-bottom:18px;text-align:left;">
+        <div style="font-size:11px;font-weight:700;color:#c0392b;margin-bottom:3px;">PANIC ACTIVE</div>
+        <div style="font-size:12px;color:#922b21;">Ref: PAC-2026-00431 &middot; 09:41:05</div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn btn-outline-red" onclick="showFalseAlarm()">False Alarm</button>
+        <button class="btn" style="background:#c0392b;color:#fff;" onclick="closeAllOverlays()">Cancel Alert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- False alarm overlay -->
+  <div class="overlay hidden" id="ov-false-alarm">
+    <div class="modal">
+      <div class="icon-circle warn">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3>False Alarm</h3>
+      <p>Enter your keyholder cancellation password to cancel the alert and stand down the response.</p>
+      <div class="form-field" style="text-align:left;margin-bottom:16px;">
+        <label>Cancellation Password</label>
+        <input type="password" placeholder="Enter your cancellation password" id="cancel-pwd-input">
+      </div>
+      <div class="modal-btns">
+        <button class="btn btn-g" onclick="confirmFalseAlarm()">Confirm &amp; Cancel Alert</button>
+        <button class="btn btn-outline" onclick="showPanicOverlay()">Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert cancelled overlay -->
+  <div class="overlay hidden" id="ov-cancelled">
+    <div class="modal">
+      <div class="icon-circle success">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3>Alert Cancelled</h3>
+      <p>False alarm confirmed. Monitoring centre has been notified. Armed response has been stood down. No further action required.</p>
+      <div class="modal-btns">
+        <button class="btn btn-g" onclick="closeAllOverlays()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal alert overlay -->
+  <div class="overlay hidden" id="ov-personal-alert">
+    <div class="modal">
+      <div class="icon-circle success">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3>Personal Alert Active</h3>
+      <p>Your GPS location is being transmitted to the monitoring centre. Your emergency contacts have been notified.</p>
+      <div style="background:var(--gl);border-radius:10px;padding:10px 12px;margin-bottom:18px;text-align:left;">
+        <div style="font-size:11px;font-weight:700;color:var(--gd);margin-bottom:3px;">GPS ACTIVE</div>
+        <div style="font-size:12px;color:var(--g);">-26.1952, 28.0340 &middot; Transmitting...</div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn btn-outline-red" onclick="closeAllOverlays()">Cancel Alert</button>
+        <button class="btn btn-g" onclick="closeAllOverlays()">I Am Safe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic success overlay -->
+  <div class="overlay hidden" id="ov-success">
+    <div class="modal">
+      <div class="icon-circle success">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3 id="success-title">Done</h3>
+      <p id="success-body">Action completed successfully.</p>
+      <div class="modal-btns">
+        <button class="btn btn-g" onclick="closeAllOverlays()">Done</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /phone -->
+
+<script>
+var navMap = {
+  home:'home', panic:'panic', intruder:'intruder',
+  security:'security', support:'support', profile:'profile', notifs:'notifs'
+};
+
+function goScreen(name) {
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var s = document.getElementById('s-'+name);
+  if(s){s.classList.add('active');}
+  var content = document.getElementById('content');
+  if(content) content.scrollTop = 0;
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
+  var nb = document.getElementById('nav-'+name);
+  if(nb) nb.classList.add('active');
+}
+
+function closeAllOverlays() {
+  document.querySelectorAll('.overlay').forEach(function(o){o.classList.add('hidden');});
+}
+
+function triggerPanic() {
+  closeAllOverlays();
+  document.getElementById('ov-panic').classList.remove('hidden');
+}
+function showFalseAlarm() {
+  document.getElementById('ov-panic').classList.add('hidden');
+  document.getElementById('ov-false-alarm').classList.remove('hidden');
+}
+function showPanicOverlay() {
+  document.getElementById('ov-false-alarm').classList.add('hidden');
+  document.getElementById('ov-panic').classList.remove('hidden');
+}
+function confirmFalseAlarm() {
+  var pw = document.getElementById('cancel-pwd-input');
+  if(pw && pw.value.length < 1){ pw.style.borderColor='#c0392b'; return; }
+  document.getElementById('ov-false-alarm').classList.add('hidden');
+  document.getElementById('ov-cancelled').classList.remove('hidden');
+}
+function triggerPersonalAlert() {
+  closeAllOverlays();
+  document.getElementById('ov-personal-alert').classList.remove('hidden');
+}
+function showSuccessModal(title, body) {
+  document.getElementById('success-title').textContent = title;
+  document.getElementById('success-body').textContent = body;
+  closeAllOverlays();
+  document.getElementById('ov-success').classList.remove('hidden');
+}
+function showModal(type) {
+  if(type==='promo') showSuccessModal('Marketing','Promotional content loaded from CRM. Know more to create a lead.');
+  if(type==='msgs') showSuccessModal('Messages','You have 2 unread messages from Fidelity support.');
+}
+function toggleTog(el) {
+  el.classList.toggle('off');
+}
+function selectSlot(el) {
+  el.closest('.slot-grid').querySelectorAll('.slot-btn').forEach(function(b){b.classList.remove('sel');});
+  el.classList.add('sel');
+}
+</script>
+</body>
+</html>
